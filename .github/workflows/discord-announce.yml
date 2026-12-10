@@ -1,0 +1,23 @@
+# Setiap release di-publish, kirim pengumuman ke channel Discord lewat webhook.
+# Butuh secret repo: DISCORD_WEBHOOK_URL. Opsional variable repo: DISCORD_MENTION (mis. <@&ROLE_ID> atau @everyone).
+name: Discord announcement
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          MENTION: ${{ vars.DISCORD_MENTION }}
+          BOT_NAME: Xyra Launcher
+          TITLE_PREFIX: "Pixelbound"
+          PAGE_URL: "https://throvexyra.vercel.app/pixelbound.html"
+          HOWTO: "Open Xyra Launcher and update Pixelbound from its game page."
+          COLOR: "6271834"
+        run: .github/scripts/announce.sh
