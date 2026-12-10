@@ -4,6 +4,11 @@ name: Discord announcement
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to announce again (e.g. v1.2.2)"
+        required: true
 permissions:
   contents: read
 jobs:
@@ -13,6 +18,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Post to Discord
         env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           MENTION: ${{ vars.DISCORD_MENTION }}
           BOT_NAME: Xyra Launcher
